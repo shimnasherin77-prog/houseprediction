@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>🏡 House Price Prediction</h2>
+
+        <!-- Form to submit data to /predict -->
+        <form action="/predict" method="post">
+            <label>Area (sqft)</label>
+            <input type="number" name="area" placeholder="Enter area" required
+                   value="{{ area if area is defined else '' }}">
+
+            <label>Bedrooms</label>
+            <input type="number" name="bedrooms" placeholder="Enter number of bedrooms" required
+                   value="{{ bedrooms if bedrooms is defined else '' }}">
+
+            <label>Bathrooms</label>
+            <input type="number" name="bathrooms" placeholder="Enter number of bathrooms" required
+                   value="{{ bathrooms if bathrooms is defined else '' }}">
+
+            <label for="location">Location:</label>
+            <select id="location" name="location">
+                <option value="0" {% if location == 0 %}selected{% endif %}>Aluva</option>
+                <option value="1" {% if location == 1 %}selected{% endif %}>Edapally</option>
+                <option value="2" {% if location == 2 %}selected{% endif %}>Kakkanad</option>
+                <option value="3" {% if location == 3 %}selected{% endif %}>Panampilly Nagar</option>
+                <option value="4" {% if location == 4 %}selected{% endif %}>Vyttila</option>
+            </select>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        <!-- Display prediction -->
+        {% if predicted_price is defined %}
+            <div class="result">
+                <h3>Predicted Price: {{ predicted_price }}</h3>
+                <p>
+                    For Size: {{ area }} sq ft, 
+                    Bedrooms: {{ bedrooms }}, 
+                    Bathrooms: {{ bathrooms }}, 
+                    Location: 
+                    {% if location == 0 %}Aluva
+                    {% elif location == 1 %}Edapally
+                    {% elif location == 2 %}Kakkanad
+                    {% elif location == 3 %}Panampilly Nagar
+                    {% elif location == 4 %}Vyttila
+                    {% endif %}
+                </p>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
+
+
+
+
