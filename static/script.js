@@ -6,7 +6,7 @@ document.getElementById("predictForm").addEventListener("submit", async function
     let bathrooms = document.getElementById("bathrooms").value;
     let location = document.getElementById("location").value;
 
-    // Call FastAPI backend
+    // Call FastAPI backendd
     let response = await fetch("http://127.0.0.1:8000/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

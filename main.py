@@ -26,7 +26,7 @@ location_mapping = {
     4: "Vyttila"
 }
 
-# Home page - GET route
+# Home  page - GET route
 @app.get("/")
 async def home(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
